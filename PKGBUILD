@@ -6,25 +6,21 @@
 # Contributor: Stefan Husmann <stefan-husmann@t-online.de>
 # Contributor: Gustavo Alvarez <sl1pkn07@gmail.com>
 
+#
+## can be removed with next upstream pkg update
+#
 pkgbase=mlt
 pkgname=(mlt mlt-python-bindings)
 pkgver=6.10.0
-pkgrel=1.1
+pkgrel=1.2
 pkgdesc="An open source multimedia framework"
 arch=(x86_64)
 url="http://www.mltframework.org"
 license=(GPL)
 makedepends=(ladspa frei0r-plugins libdv sdl_image libsamplerate sox ffmpeg vid.stab qt5-svg
              jack libexif python2 swig movit eigen opencv libebur128 gtk2)
-source=($pkgname-$pkgver.tar.gz::"https://github.com/mltframework/mlt/archive/v$pkgver.tar.gz"
-    revert_7bf5da8.patch::https://github.com/oberon-manjaro/mlt/commit/0049e5d5272feea5c803a174f5bb42d67ab177c1.patch)
-sha256sums=('e794f12b00d1b90009a1574237823a03ce0b3625638306d1369888375e90edff'
-            '67cde95c97e17ee56eb5135ee93da0f8bec15d9f460af06a6e623835619c22d7')
-
-prepare() {
-  cd mlt-$pkgver
-  patch -p1 -i ../revert_7bf5da8.patch
-}
+source=($pkgname-$pkgver.tar.gz::"https://github.com/mltframework/mlt/archive/v$pkgver.tar.gz")
+sha256sums=('e794f12b00d1b90009a1574237823a03ce0b3625638306d1369888375e90edff')
 
 build() {
   # mlt
